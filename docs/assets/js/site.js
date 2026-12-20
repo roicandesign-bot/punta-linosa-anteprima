@@ -135,6 +135,29 @@
   }, { passive: true });
   addEventListener('resize', profondita, { passive: true });
 
+  // Pesci che nuotano nelle sezioni scure e nel menu del telefono (si vedono solo nella versione Mare)
+  const pesci = [
+    { y: '16%', s: 1, d: 38, r: -6, o: .32 },
+    { y: '24%', s: .6, d: 29, r: -18, o: .24 },
+    { y: '28%', s: .7, d: 29, r: -16.5, o: .26 },
+    { y: '31%', s: .55, d: 29, r: -15.8, o: .22 },
+    { y: '63%', s: 1.35, d: 56, r: -31, o: .18, indietro: true },
+    { y: '82%', s: .8, d: 44, r: -9, o: .26 },
+  ];
+  document.querySelectorAll('.sezione.notte, .menu').forEach((zona) => {
+    if (zona.querySelector(':scope > .banco')) return;
+    const banco = document.createElement('div');
+    banco.className = 'banco';
+    banco.setAttribute('aria-hidden', 'true');
+    pesci.forEach((f) => {
+      const p = document.createElement('i');
+      p.className = 'pesce' + (f.indietro ? ' indietro' : '');
+      p.style.cssText = `--y:${f.y};--s:${f.s};--d:${f.d}s;--r:${f.r}s;--o:${f.o}`;
+      banco.append(p);
+    });
+    zona.prepend(banco);
+  });
+
   // Riflessi di luce: si muovono solo quando la sezione è sullo schermo
   if ('IntersectionObserver' in window) {
     const luci = new IntersectionObserver((voci) => voci.forEach((v) => v.target.classList.toggle('in-vista', v.isIntersecting)));

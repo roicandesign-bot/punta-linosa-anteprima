@@ -382,8 +382,11 @@ p, li, figcaption { text-wrap: pretty; }
 
 /* Testata: vetro smerigliato quando scorre sopra le foto */
 .logo { flex-shrink: 0; }
-.testata.scorsa { background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-color: rgba(10, 42, 68, .08); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .testata.scorsa { background: rgba(255, 255, 255, .97); } }
+/* Il vetro sta su uno strato a parte: messo sulla testata stessa, rinchiuderebbe il menu del telefono nei suoi 76px */
+.testata::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }
+.testata.scorsa { background: transparent; border-color: rgba(10, 42, 68, .08); }
+.testata.scorsa::before { opacity: 1; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .testata.scorsa::before { background: rgba(255, 255, 255, .97); } }
 @media (min-width: 1081px) {
   .menu > ul > li > a { position: relative; }
   .menu > ul > li > a::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--morbido); }
@@ -531,3 +534,95 @@ a:hover { color: var(--blu-scuro); }
   @keyframes corrente-chiara { to { -webkit-mask-position: -520px 1040px; mask-position: -520px 1040px; } }
   .mare .profondita-scala::after { transition: top .35s cubic-bezier(.16, 1, .3, 1); }
 }
+
+
+/* ---------- Spazio sicuro: niente testo sotto la barra in alto o dentro le onde ---------- */
+.apertura { padding-top: calc(var(--anteprima) + var(--testata) + 24px); }
+.capitolo { padding-block: clamp(56px, 9vh, 96px); }
+.mare .capitolo { padding-block: calc(clamp(56px, 9vh, 96px) + var(--onda)); }
+
+/* ---------- Capitolo 7: la rotta dal mare alla tavola ---------- */
+.rotta-testa { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.rotta-testa h2 { margin-bottom: .4em; }
+.rotta-foto { margin: 0; }
+.rotta-foto img { width: 100%; aspect-ratio: 1600 / 707; object-fit: cover; border-radius: 16px; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .6); }
+.rotta-tappe { --cima: 28px; position: relative; list-style: none; margin: clamp(48px, 7vw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.rotta-tappe::before, .rotta-tappe::after { content: ""; position: absolute; left: 10%; right: 10%; top: calc(var(--cima) - 1px); }
+.rotta-tappe::before { border-top: 1.5px dashed rgba(140, 198, 255, .35); }
+.rotta-tappe::after { height: 2px; background: linear-gradient(90deg, #8cc6ff, var(--blu)); transform: scaleX(0); transform-origin: left; transition: transform 2.2s var(--morbido) .3s; }
+.rotta-tappe.visto::after { transform: none; }
+.rotta-tappe li { display: grid; justify-items: center; text-align: center; align-content: start; }
+.rotta-icona { position: relative; z-index: 1; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 50%; display: grid; place-items: center; background: #0d3354; border: 1.5px solid rgba(140, 198, 255, .5); color: #8cc6ff; transition: background-color .5s, color .5s, border-color .5s, transform .6s var(--morbido); }
+.rotta-tappe.visto .rotta-icona { background: var(--blu-pulsante); border-color: transparent; color: #fff; transform: scale(1.06); }
+.rotta-tappe li:nth-child(2) .rotta-icona { transition-delay: .55s; }
+.rotta-tappe li:nth-child(3) .rotta-icona { transition-delay: 1s; }
+.rotta-tappe li:nth-child(4) .rotta-icona { transition-delay: 1.45s; }
+.rotta-tappe li:nth-child(5) .rotta-icona { transition-delay: 1.9s; }
+.rotta-tappe strong { display: block; margin-bottom: 6px; color: #fff; font: 500 1.2rem/1.2 var(--titoli); letter-spacing: .04em; }
+.rotta-tappe .tappa-testo { color: #c8d6e2; font-size: 15px; line-height: 1.55; }
+@media (max-width: 900px) {
+  .rotta-testa { grid-template-columns: 1fr; }
+  .rotta-tappe { grid-template-columns: 1fr; gap: 26px; }
+  .rotta-tappe::before, .rotta-tappe::after { left: 27px; right: auto; top: 28px; bottom: 28px; }
+  .rotta-tappe::before { border-top: 0; border-left: 1.5px dashed rgba(140, 198, 255, .35); }
+  .rotta-tappe::after { width: 2px; height: auto; background: linear-gradient(180deg, #8cc6ff, var(--blu)); transform: scaleY(0); transform-origin: top; }
+  .rotta-tappe li { grid-template-columns: 56px 1fr; column-gap: 18px; justify-items: start; text-align: left; }
+  .rotta-icona { grid-row: span 2; margin: 0; }
+  .rotta-tappe strong { align-self: end; margin: 4px 0 2px; }
+}
+
+/* ---------- Pesci che nuotano (solo versione Mare) ---------- */
+.banco { display: none; }
+.mare .banco { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.mare .pesce { position: absolute; left: 0; top: var(--y); width: calc(64px * var(--s)); height: calc(32px * var(--s)); opacity: var(--o, .3); }
+.mare .pesce::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M61 16C52 6 32 4 18 10L5 4l4 12-4 12 13-6c14 6 34 4 43-6Z'/%3E%3Cpath d='M28 10l5 6-5 6M38 9l5 7-5 7'/%3E%3Ccircle cx='53' cy='14' r='1.6' fill='white'/%3E%3C/svg%3E") center / contain no-repeat; transform: scaleX(var(--v, 1)); }
+.mare .pesce.indietro { --v: -1; }
+
+/* ---------- Menu del telefono, versione Mare: si apre come un'onda che sale ---------- */
+@media (max-width: 1080px) {
+  .mare .logo, .mare .hamburger { position: relative; z-index: 2; }
+  .mare .menu { z-index: 1; inset: 0; padding: calc(var(--anteprima) + var(--testata) + 18px) 26px 40px; isolation: isolate; background: radial-gradient(120% 70% at 88% 0%, #12466e 0%, #0a2a44 48%, #051a2c 100%); transform: none; clip-path: circle(0 at calc(100% - 46px) calc(var(--anteprima) + var(--testata) / 2)); transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s linear .75s; }
+  .mare .menu-aperto .menu { clip-path: circle(150vmax at calc(100% - 46px) calc(var(--anteprima) + var(--testata) / 2)); visibility: visible; transition: clip-path .85s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+  .mare .menu::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../img/caustiche.webp") 0 0 / 420px; opacity: .14; mix-blend-mode: screen; pointer-events: none; }
+  .mare .menu-aperto .testata, .mare .menu-aperto .testata.scorsa { background: transparent !important; border-color: transparent; box-shadow: none; }
+  .mare .menu-aperto .testata::before { opacity: 0; }
+  .mare .menu-aperto .logo img { filter: brightness(0) invert(1) !important; }
+  .mare .menu-aperto .hamburger span:first-child::before, .mare .menu-aperto .hamburger span:first-child::after { background: #fff !important; }
+  .mare .menu > ul > li { border-bottom: 1px solid rgba(255, 255, 255, .12); opacity: 0; transform: translateY(26px); transition: opacity .3s, transform .3s; }
+  .mare .menu-aperto .menu > ul > li { opacity: 1; transform: none; transition: opacity .6s ease, transform .8s var(--morbido); }
+  .mare .menu-aperto .menu > ul > li:nth-child(1) { transition-delay: .28s; }
+  .mare .menu-aperto .menu > ul > li:nth-child(2) { transition-delay: .34s; }
+  .mare .menu-aperto .menu > ul > li:nth-child(3) { transition-delay: .4s; }
+  .mare .menu-aperto .menu > ul > li:nth-child(4) { transition-delay: .46s; }
+  .mare .menu-aperto .menu > ul > li:nth-child(5) { transition-delay: .52s; }
+  .mare .menu-aperto .menu > ul > li:nth-child(6) { transition-delay: .58s; }
+  .mare .menu-aperto .menu > ul > li:nth-child(7) { transition-delay: .64s; }
+  .mare .menu > ul > li > a, .mare .home .testata:not(.scorsa) .menu > ul > li > a { color: #fff; font: 500 clamp(24px, 7vw, 32px)/1.1 var(--titoli); letter-spacing: .05em; padding: 16px 0; }
+  .mare .menu > ul > li > a[aria-current="page"] { color: #8cc6ff; }
+  .mare .apri-sotto::after { border-color: #fff; }
+  .mare .menu .con-sotto > ul { display: block; max-height: 0; overflow: hidden; visibility: hidden; padding: 0; background: transparent; transition: max-height .5s var(--morbido), visibility 0s linear .5s, padding .4s; }
+  .mare .menu .con-sotto.aperto > ul { max-height: 420px; visibility: visible; padding: 0 0 14px; transition: max-height .6s var(--morbido), visibility 0s, padding .4s; }
+  .mare .menu .con-sotto > ul a { color: #cfe3f3; font-size: 17px; padding: 9px 0 9px 18px; }
+  .mare .menu .con-sotto > ul a:hover { background: transparent; color: #fff; }
+  .mare .menu-cta { opacity: 0; transform: translateY(20px); transition: opacity .3s, transform .3s; margin-top: 32px; }
+  .mare .menu-aperto .menu-cta { opacity: 1; transform: none; transition: opacity .6s ease .7s, transform .8s var(--morbido) .7s; }
+  .mare body:not(.menu-aperto) .menu .pesce, .mare body:not(.menu-aperto) .menu .pesce::before { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mare .pesce { animation: nuota var(--d) linear var(--r) infinite; }
+  .mare .pesce.indietro { animation-name: nuota-indietro; }
+  .mare .pesce::before { animation: ondeggia 2.6s ease-in-out infinite; }
+  .mare .sezione:not(.in-vista) .pesce, .mare .sezione:not(.in-vista) .pesce::before { animation-play-state: paused; }
+  @keyframes nuota { from { transform: translateX(-140px); } to { transform: translateX(calc(100vw + 140px)); } }
+  @keyframes nuota-indietro { from { transform: translateX(calc(100vw + 140px)); } to { transform: translateX(-140px); } }
+  @keyframes ondeggia { 0%, 100% { transform: scaleX(var(--v, 1)) rotate(-4deg); } 50% { transform: scaleX(var(--v, 1)) rotate(4deg) translateY(-3px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mare .banco { display: none; }
+  .mare .menu, .mare .menu-aperto .menu { clip-path: none; transition: opacity .2s, visibility .2s; }
+  .mare .menu { opacity: 0; }
+  .mare .menu-aperto .menu { opacity: 1; }
+  .mare .menu > ul > li, .mare .menu-cta { transform: none !important; opacity: 1 !important; transition: none !important; }
+}
+.menu-aperto .chat-apri { opacity: 0; visibility: hidden; }
