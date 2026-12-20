@@ -626,3 +626,8 @@ a:hover { color: var(--blu-scuro); }
   .mare .menu > ul > li, .mare .menu-cta { transform: none !important; opacity: 1 !important; transition: none !important; }
 }
 .menu-aperto .chat-apri { opacity: 0; visibility: hidden; }
+
+/* Terza versione: il link "Immersione" nella barra gialla */
+.versioni a { min-height: 22px; padding: 0 11px; border-radius: 999px; color: #2b2100; font: 700 11px/22px var(--corpo); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background-color .25s; }
+.versioni a:hover { background: rgba(43, 33, 0, .12); }
+@media (max-width: 400px) { .versioni button, .versioni a { padding: 0 8px; } }

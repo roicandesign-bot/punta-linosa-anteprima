@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="it" class="immersione">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Immersione – Punta Linosa (anteprima)</title>
+<meta name="description" content="Immersione: scendi a 800 metri nel Mediterraneo con Punta Linosa e trova col sonar le sei eccellenze nascoste.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#021423">
+<link rel="icon" href="assets/img/1032-k7q854palogo-modificato-800.webp" type="image/webp">
+<link rel="stylesheet" href="assets/css/immersione.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="salta" href="#discesa">Vai ai contenuti</a>
+<canvas class="acqua" aria-hidden="true"></canvas>
+<canvas class="vita" aria-hidden="true"></canvas>
+
+<header class="plancia">
+  <div class="anteprima">
+    <span role="note"><span class="anteprima-lunga">Proposta di nuovo sito – anteprima non ufficiale</span><span class="anteprima-corta">Anteprima</span></span>
+    <span class="versioni" role="group" aria-label="Versione del sito"><a href="index.html?stile=mare" data-stile="mare">Mare</a><a href="index.html?stile=classica" data-stile="classica">Classica</a><a href="immersione.html" data-stile="immersione" aria-current="page">Immersione</a></span>
+  </div>
+  <a class="marchio" href="index.html"><img src="assets/img/logo-scritta.webp" alt="Punta Linosa, torna al sito" width="400" height="74"></a>
+  <button class="tasto-audio" type="button" data-azione="audio" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="onda-audio" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="muto" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    <span>Audio</span>
+  </button>
+</header>
+
+<aside class="strumenti" aria-label="Strumenti di bordo">
+  <div class="strumento profondo"><span class="nome">Profondità</span><output data-strumento="profondita">0 m</output></div>
+  <div class="riga-strumenti">
+    <div class="strumento"><span class="nome">Pressione</span><output data-strumento="pressione">1,0 bar</output></div>
+    <div class="strumento"><span class="nome">Acqua</span><output data-strumento="temperatura">20 °C</output></div>
+    <div class="strumento"><span class="nome">Luce</span><output data-strumento="luce">100%</output></div>
+  </div>
+  <div class="strumento carniere"><span class="nome">Eccellenze</span><output data-strumento="carniere">0 / 6</output></div>
+  <p class="messaggio" role="status" aria-live="polite"></p>
+</aside>
+<div class="scandaglio" aria-hidden="true"><span class="scandaglio-segno"></span></div>
+<button class="sonar" type="button" data-azione="sonar" aria-describedby="sonar-aiuto">
+  <span class="sonar-schermo" aria-hidden="true"><span class="sonar-raggio"></span></span>
+  <span class="sonar-nome">Sonar</span>
+</button>
+<p id="sonar-aiuto" class="nascosto">Manda un impulso: rivela le eccellenze vicine a te.</p>
+
+<main id="discesa" class="discesa">
+  <section class="tappa apertura" data-m="0">
+    <h1>Scendi a <span>800 metri</span></h1>
+    <p class="sotto">Il viaggio di Punta Linosa, dal sole della superficie al buio dove vive il gambero rosso.</p>
+    <ol class="istruzioni">
+      <li><strong>Scorri</strong> per scendere</li>
+      <li>Premi <strong>Sonar</strong> per trovare le 6 eccellenze nascoste</li>
+      <li>Sotto i 200 metri, <strong>la torcia sei tu</strong>: muovi il puntatore o il dito</li>
+    </ol>
+    <a class="pulsante" href="#tappa-mare">Inizia l'immersione</a>
+  </section>
+
+  <div class="tratto">
+    <div class="tesoro" style="--x:78%;--y:45%" data-nome="Pesci">
+      <button class="segnale" type="button" aria-label="Segnale sconosciuto: rivela con il sonar"><span></span></button>
+      <article class="carta">
+        <foto src="pescatonnorosso" alt="Tonno rosso nella rete in mare aperto" sizes="340px">
+        <div><h2>Pesci</h2><p>Tonno rosso, pesce spada, cernia, ricciola, triglia di scoglio: congelati a bordo a −40° o freschi.</p><a href="pesci.html">Scopri i pesci</a></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="tappa" id="tappa-mare" data-m="80">
+    <h2>Un mare più salato, un pesce più buono</h2>
+    <p>Peschiamo solo nel Mediterraneo centrale, zona FAO 37.2, tra le coste di Mazara del Vallo e l'isola di Lampedusa.</p>
+    <p>Qui l'acqua è più salata (38 grammi di sale per litro, contro i 35 degli altri mari) e il pesce si nutre di ciò che il mare gli offre: carne più soda, più Omega-3 e minerali.</p>
+    <a class="link" href="area-di-pesca.html">L'area di pesca</a>
+  </section>
+
+  <div class="tratto">
+    <div class="tesoro" style="--x:20%;--y:55%" data-nome="Molluschi">
+      <button class="segnale" type="button" aria-label="Segnale sconosciuto: rivela con il sonar"><span></span></button>
+      <article class="carta">
+        <foto src="6" alt="Polpo fresco su un tagliere di legno" sizes="340px">
+        <div><h2>Molluschi</h2><p>Polpi, seppie, calamari, totani e moscardini del Mediterraneo, 100% naturali.</p><a href="molluschi.html">Scopri i molluschi</a></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="tappa destra" data-m="180">
+    <foto src="3736-hkvm7647nave-pesca-orizzonte" alt="Peschereccio Punta Linosa in mare aperto all'orizzonte" sizes="(max-width: 700px) 90vw, 560px">
+    <h2>Oltre 15 pescherecci, tre porti</h2>
+    <p>Linosa, Lampedusa, Mazara del Vallo. Ogni nave ha il registro sanitario europeo; le più grandi sono navi officina, con un impianto per lavorare il pescato appena salito a bordo.</p>
+    <a class="link" href="navi-e-pesca.html">Le navi e la pesca</a>
+  </section>
+
+  <div class="tratto lungo">
+    <p class="soglia"><strong>Qui finisce la luce del sole.</strong> Sotto i 200 metri il mare è buio: accendi la torcia muovendo il puntatore o il dito.</p>
+    <div class="tesoro" style="--x:74%;--y:70%" data-nome="Conservati">
+      <button class="segnale" type="button" aria-label="Segnale sconosciuto: rivela con il sonar"><span></span></button>
+      <article class="carta">
+        <foto src="18" alt="Lavorazione a mano del tonno nelle scatole, con l'olio versato a mano" sizes="340px">
+        <div><h2>Conservati</h2><p>Tonno del Mediterraneo sott'olio, bottarga, alici di Sciacca, paté e condimenti.</p><a href="conservati.html">Scopri i conservati</a></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="tappa" data-m="290">
+    <h2>Congelato a −40°, come appena pescato</h2>
+    <p>Il pescato viene lavorato e congelato a bordo nave con acqua di mare, senza coloranti. Così restano intatti gusto, profumo e valori nutrizionali.</p>
+    <p>L'abbattimento a −40° è un trattamento sanitario preventivo (Reg. CE 853/2004): crostacei e pesci Punta Linosa si possono gustare anche a crudo.</p>
+    <a class="link" href="alta-qualita.html">Alta qualità</a>
+  </section>
+
+  <div class="tratto">
+    <div class="tesoro" style="--x:24%;--y:50%" data-nome="Marinati e affumicati">
+      <button class="segnale" type="button" aria-label="Segnale sconosciuto: rivela con il sonar"><span></span></button>
+      <article class="carta">
+        <foto src="affumicati" alt="Filoni di pesce affumicato con agrumi siciliani" sizes="340px">
+        <div><h2>Marinati e affumicati</h2><p>Pesce spada, tonno, cernia e ricciola affumicati a freddo con legno di faggio, dopo doppia salatura a mano.</p><a href="marinati-affumicati.html">Scopri marinati e affumicati</a></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="tappa destra" data-m="420">
+    <h2>Dal mare alla tavola, senza intermediari</h2>
+    <p>Seguiamo noi ogni passaggio, con la catena del freddo garantita dai nostri mezzi.</p>
+    <ol class="rotta">
+      <li><strong>Pesca</strong> in alto mare, zona FAO 37.2</li>
+      <li><strong>Bordo</strong>: lavorazione e congelamento a −40°</li>
+      <li><strong>Mazara del Vallo</strong>: lavorazione e stoccaggio</li>
+      <li><strong>Logistica</strong>: Capua, Padova, Parma e Milano</li>
+      <li><strong>Il vostro cliente</strong>: tracciabilità completa, fino al piatto</li>
+    </ol>
+    <a class="link" href="filiera-diretta.html">Filiera diretta</a>
+  </section>
+
+  <div class="tratto">
+    <div class="tesoro" style="--x:76%;--y:45%" data-nome="I prodotti lavorati">
+      <button class="segnale" type="button" aria-label="Segnale sconosciuto: rivela con il sonar"><span></span></button>
+      <article class="carta">
+        <foto src="adobestock-68215651" alt="Piatto di pesce impiattato su tovaglia blu" sizes="340px">
+        <div><h2>I prodotti lavorati</h2><p>La linea «Mare di Sicilia»: involtini, cotolette, fishburger e altre specialità di pesce.</p><a href="lavorati.html">Scopri i prodotti lavorati</a></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="tappa" data-m="560">
+    <h2>Dal 1862</h2>
+    <p>Da oltre 150 anni il Gruppo D'Errico fornisce derrate alimentari a enti pubblici e privati. Punta Linosa porta in tavola il pesce del Mediterraneo, dalla nave al cliente.</p>
+    <dl class="cifre">
+      <div><dt>1862</dt><dd>nasce il Gruppo D'Errico</dd></div>
+      <div><dt>15+</dt><dd>pescherecci con registro sanitario europeo</dd></div>
+      <div><dt>−40°</dt><dd>congelamento a bordo</dd></div>
+    </dl>
+    <a class="link" href="storia.html">La storia</a>
+  </section>
+
+  <div class="tratto lungo">
+    <div class="tesoro" style="--x:22%;--y:60%" data-nome="Crostacei">
+      <button class="segnale" type="button" aria-label="Segnale sconosciuto: rivela con il sonar"><span></span></button>
+      <article class="carta">
+        <foto src="4293-k0p8pdvamission1" alt="Gamberi rossi di Mazara del Vallo su una rete" sizes="340px">
+        <div><h2>Crostacei</h2><p>Gambero rosso di Mazara del Vallo, gambero viola di Lampedusa, scampi, mazzancolle, aragoste.</p><a href="crostacei.html">Scopri i crostacei</a></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="tappa fondale" data-m="800">
+    <h2>800 metri. Il fondale.</h2>
+    <p>Fin quaggiù, e oltre, peschiamo i crostacei: il gambero rosso di Mazara del Vallo vive qui, nel buio e nel freddo.</p>
+    <p class="esito" data-esito>Usa il sonar durante la discesa per trovare tutte le eccellenze.</p>
+    <a class="pulsante" href="professionisti.html">Richiedi il listino</a>
+    <nav aria-label="Il sito"><ul class="menu-fondale">{{menu-fondale}}</ul></nav>
+    <button class="risali" type="button" data-azione="risali">Torna in superficie</button>
+  </section>
+</main>
+<script src="assets/js/immersione.js" defer></script>
+</body>
+</html>

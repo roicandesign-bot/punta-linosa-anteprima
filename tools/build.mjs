@@ -68,6 +68,12 @@ export function build() {
       .replace('{{content}}', corpo);
     fs.writeFileSync(path.join(DOCS, f), html);
   }
+  // Terza versione "Immersione": pagina a se', con il menu del sito sul fondale
+  const imm = path.join(SRC, 'immersione.html');
+  if (fs.existsSync(imm)) {
+    const fondale = MENU.map((m) => `<li><a href="${m.href}">${m.voce}</a></li>`).join('');
+    fs.writeFileSync(path.join(DOCS, 'immersione.html'), fs.readFileSync(imm, 'utf8').replace(/<foto\b[^>]*>/g, foto).replace('{{menu-fondale}}', fondale));
+  }
   fs.writeFileSync(path.join(DOCS, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
   fs.writeFileSync(path.join(DOCS, '.nojekyll'), '');
   console.log(`costruite ${pagine.length} pagine`);

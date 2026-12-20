@@ -104,6 +104,36 @@ for (const p of PAGINE) {
   if (CHECK_CHAT && !/id="chat-apri"/.test(html)) err(p, 'manca il pulsante della chat');
 }
 
+// Terza versione "Immersione": pagina speciale, senza testata e chat del sito
+{
+  const p = 'immersione';
+  const file = path.join(DOCS, `${p}.html`);
+  if (!fs.existsSync(file)) err(p, 'pagina mancante');
+  else {
+    const html = fs.readFileSync(file, 'utf8');
+    const titolo = /<title>([^<]*)<\/title>/.exec(html)?.[1]?.trim();
+    const descr = /<meta name="description" content="([^"]*)"/.exec(html)?.[1]?.trim();
+    if (!titolo || !/anteprima/i.test(titolo)) err(p, 'il <title> non dice che e\' un\'anteprima');
+    else if (titoli.has(titolo)) err(p, `titolo uguale a ${titoli.get(titolo)}`);
+    if (!descr || descrizioni.has(descr)) err(p, 'descrizione mancante o doppia');
+    if (!/<meta name="robots" content="noindex, nofollow">/.test(html)) err(p, 'manca noindex');
+    if (!html.includes(ETICHETTA)) err(p, 'manca l\'etichetta di anteprima');
+    if ((html.match(/<h1\b/g) || []).length !== 1) err(p, 'deve avere un solo h1');
+    for (const [, attr, val] of html.matchAll(/\s(href|src|poster)="([^"]*)"/g)) {
+      if (/^(mailto:|tel:|#)/.test(val)) continue;
+      if (esterno(val)) { if (attr !== 'href') err(p, `carica un file esterno: ${val}`); continue; }
+      if (!esiste(val, file)) err(p, `${attr} non trovato: ${val}`);
+    }
+    for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
+      const alt = /\salt="([^"]*)"/.exec(img)?.[1];
+      if (!(/\srole="presentation"/.test(img) && alt === '') && (!alt || !alt.trim())) err(p, `immagine senza alt: ${img.slice(0, 80)}`);
+    }
+    const fondale = /class="menu-fondale"[^>]*>([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? '';
+    for (const voce of MENU) if (!fondale.includes(`>${voce}<`)) err(p, `voce di menu mancante sul fondale: ${voce}`);
+    if (/<script\b[^>]*\ssrc="(https?:)?\/\//i.test(html)) err(p, 'script esterno');
+  }
+}
+
 // CSS: ogni url() deve esistere
 const cssDir = path.join(DOCS, 'assets', 'css');
 if (fs.existsSync(cssDir)) {
