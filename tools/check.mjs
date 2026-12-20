@@ -75,6 +75,14 @@ for (const p of PAGINE) {
     const alt = /\salt="([^"]*)"/.exec(img)?.[1];
     if (!alt || !alt.trim()) err(p, `immagine senza alt: ${img.slice(0, 80)}`);
   }
+  if (titolo && !/anteprima/i.test(titolo)) err(p, 'il <title> non dice che e\' un\'anteprima');
+  // I moduli non devono mai inviare dati, nemmeno senza JavaScript
+  for (const [form] of html.matchAll(/<form\b[\s\S]*?<\/form>/g)) {
+    if (/\sname="/.test(form)) err(p, 'modulo con campi "name": senza JavaScript invierebbe i dati');
+    if (!/^<form\b[^>]*\sonsubmit="return false"/.test(form)) err(p, 'modulo senza onsubmit="return false"');
+  }
+  // Griglie decise nella pagina scavalcano le regole per il telefono
+  if (/style="[^"]*grid-template-columns/.test(html)) err(p, 'colonne fisse scritte nella pagina (il telefono va in orizzontale)');
   const h1 = (html.match(/<h1\b/g) || []).length;
   if (h1 !== 1) err(p, `h1 trovati: ${h1} (deve essere 1)`);
 

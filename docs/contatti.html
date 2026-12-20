@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contatti – Punta Linosa</title>
+<title>Contatti – Punta Linosa · anteprima</title>
 <meta name="description" content="Contatti di Punta Linosa: stabilimento e logistica a Capua (CE), ufficio commerciale area nord a Padova. Scrivici per informazioni.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a2a44">
@@ -59,15 +59,15 @@
       </div>
       <p style="margin-top:24px">Siete un'attività? <a href="professionisti.html">Richiedete il listino →</a></p>
     </div>
-    <form class="modulo rivela" action="#" novalidate>
+    <form class="modulo rivela" onsubmit="return false" novalidate>
       <h2 style="font-size:1.6rem">Richiesta informazioni</h2>
       <p>Mandaci la tua richiesta: ti risponderemo al più presto.</p>
       <div class="due">
-        <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
-        <label>Telefono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Nome e cognome<input autocomplete="name" required></label>
+        <label>Telefono<input type="tel" autocomplete="tel"></label>
       </div>
-      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-      <label>Messaggio<textarea name="messaggio" required></textarea></label>
+      <label>E-mail<input type="email" autocomplete="email" required></label>
+      <label>Messaggio<textarea required></textarea></label>
       <label class="consenso"><input type="checkbox" required> Ho letto l'<a href="privacy.html">informativa privacy</a>.</label>
       <button class="pulsante" type="submit">Invia messaggio</button>
       <p class="avviso" role="status" tabindex="-1" hidden>Nell'anteprima il modulo non invia dati. Nel sito vero la richiesta arriverà all'ufficio commerciale.</p>
@@ -118,7 +118,7 @@
   </header>
   <ul class="chat-messaggi" aria-live="polite"></ul>
   <div class="chat-scelte" aria-label="Domande frequenti"></div>
-  <form class="chat-whatsapp">
+  <form class="chat-whatsapp" onsubmit="return false">
     <label for="chat-testo">Oppure scrivici la tua domanda</label>
     <textarea id="chat-testo" rows="2" placeholder="Es. vorrei il listino del gambero rosso"></textarea>
     <button class="pulsante" type="submit">Scrivici su WhatsApp</button>

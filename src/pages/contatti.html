@@ -22,15 +22,15 @@
       </div>
       <p style="margin-top:24px">Siete un'attività? <a href="professionisti.html">Richiedete il listino →</a></p>
     </div>
-    <form class="modulo rivela" action="#" novalidate>
+    <form class="modulo rivela" onsubmit="return false" novalidate>
       <h2 style="font-size:1.6rem">Richiesta informazioni</h2>
       <p>Mandaci la tua richiesta: ti risponderemo al più presto.</p>
       <div class="due">
-        <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
-        <label>Telefono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Nome e cognome<input autocomplete="name" required></label>
+        <label>Telefono<input type="tel" autocomplete="tel"></label>
       </div>
-      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-      <label>Messaggio<textarea name="messaggio" required></textarea></label>
+      <label>E-mail<input type="email" autocomplete="email" required></label>
+      <label>Messaggio<textarea required></textarea></label>
       <label class="consenso"><input type="checkbox" required> Ho letto l'<a href="privacy.html">informativa privacy</a>.</label>
       <button class="pulsante" type="submit">Invia messaggio</button>
       <p class="avviso" role="status" tabindex="-1" hidden>Nell'anteprima il modulo non invia dati. Nel sito vero la richiesta arriverà all'ufficio commerciale.</p>
