@@ -94,6 +94,53 @@
     });
   });
 
+  // Due versioni del sito: "Mare" (onde, riflessi di luce, profondità) e "Classica".
+  // La scelta resta da una pagina all'altra; il link ?stile=mare o ?stile=classica la imposta.
+  const versioni = document.querySelectorAll('.versioni button');
+  let indicatore = null;
+  const profondita = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    doc.style.setProperty('--p', (Math.round(p * 20) / 20).toFixed(2));
+    if (indicatore) {
+      indicatore.style.setProperty('--segno', p.toFixed(3));
+      const metri = Math.round(p * 80) * 10;
+      indicatore.querySelector('.profondita-valore').textContent = metri ? '−' + metri + ' m' : '0 m';
+    }
+  };
+  const aggiornaVersione = () => {
+    const mare = doc.classList.contains('mare');
+    versioni.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.stile === 'mare') === mare)));
+    if (mare && body.classList.contains('home') && !indicatore) {
+      indicatore = document.createElement('div');
+      indicatore.className = 'profondita';
+      indicatore.setAttribute('aria-hidden', 'true');
+      indicatore.innerHTML = '<span class="profondita-scala"></span><span class="profondita-valore">0 m</span>';
+      body.append(indicatore);
+    } else if (!mare && indicatore) { indicatore.remove(); indicatore = null; }
+    profondita();
+  };
+  versioni.forEach((b) => b.addEventListener('click', () => {
+    const scelta = b.dataset.stile;
+    try { localStorage.setItem('pl-stile', scelta); } catch {}
+    const cambia = () => { doc.classList.toggle('mare', scelta === 'mare'); aggiornaVersione(); };
+    if (document.startViewTransition && !calmo) document.startViewTransition(cambia); else cambia();
+  }));
+  aggiornaVersione();
+  let inAttesa = false;
+  addEventListener('scroll', () => {
+    if (inAttesa) return;
+    inAttesa = true;
+    requestAnimationFrame(() => { inAttesa = false; profondita(); });
+  }, { passive: true });
+  addEventListener('resize', profondita, { passive: true });
+
+  // Riflessi di luce: si muovono solo quando la sezione è sullo schermo
+  if ('IntersectionObserver' in window) {
+    const luci = new IntersectionObserver((voci) => voci.forEach((v) => v.target.classList.toggle('in-vista', v.isIntersecting)));
+    document.querySelectorAll('.sezione.notte, .sezione.sabbia').forEach((s) => luci.observe(s));
+  }
+
   // Piè di pagina: il marchio prende vita quando arriva in vista; fuori vista le animazioni si fermano
   const piede = document.querySelector('.piede');
   if (piede && 'IntersectionObserver' in window) {

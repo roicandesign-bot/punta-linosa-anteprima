@@ -10,10 +10,14 @@
 <link rel="icon" href="assets/img/1032-k7q854palogo-modificato-800.webp" type="image/webp">
 <link rel="preload" href="assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var s;try{var q=new URLSearchParams(location.search).get('stile');if(q==='mare'||q==='classica')localStorage.setItem('pl-stile',q);s=localStorage.getItem('pl-stile')}catch(e){}if(s!=='classica')document.documentElement.classList.add('mare')})();</script>
 </head>
 <body class="{{classe}}">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<div class="anteprima" role="note">Proposta di nuovo sito – anteprima non ufficiale</div>
+<div class="anteprima">
+  <span role="note"><span class="anteprima-lunga">Proposta di nuovo sito – anteprima non ufficiale</span><span class="anteprima-corta">Anteprima</span></span>
+  <span class="versioni" role="group" aria-label="Versione del sito"><span class="versioni-etichetta">Versione</span><button type="button" data-stile="mare" aria-pressed="false">Mare</button><button type="button" data-stile="classica" aria-pressed="false">Classica</button></span>
+</div>
 
 <header class="testata">
   <a class="logo" href="index.html" aria-label="Punta Linosa, torna alla homepage">
