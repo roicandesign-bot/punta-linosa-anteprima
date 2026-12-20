@@ -120,6 +120,27 @@
   </div>
 </footer>
 
+<button class="chat-apri" id="chat-apri" type="button" aria-controls="chat-pannello" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l3.7-1.9c1.2.4 2.5.6 3.9.6 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>
+  <span>Domande? Chatta con noi</span>
+</button>
+<section class="chat-pannello" id="chat-pannello" role="dialog" aria-label="Chat Punta Linosa" hidden>
+  <header class="chat-testa">
+    <img src="assets/img/1032-k7q854palogo-modificato-800.webp" width="96" height="50" alt="Logo Punta Linosa">
+    <div><strong>Punta Linosa</strong><small>Risposte rapide · poi WhatsApp</small></div>
+    <button class="chat-chiudi" type="button" aria-label="Chiudi la chat">✕</button>
+  </header>
+  <ul class="chat-messaggi" aria-live="polite"></ul>
+  <div class="chat-scelte" aria-label="Domande frequenti"></div>
+  <form class="chat-whatsapp">
+    <label for="chat-testo">Oppure scrivici la tua domanda</label>
+    <textarea id="chat-testo" rows="2" placeholder="Es. vorrei il listino del gambero rosso"></textarea>
+    <button class="pulsante" type="submit">Scrivici su WhatsApp</button>
+    <p class="chat-nota" tabindex="-1" hidden>Nell'anteprima il collegamento WhatsApp non è attivo: manca il numero aziendale.</p>
+  </form>
+</section>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/chat-risposte.js" defer></script>
+<script src="assets/js/chat.js" defer></script>
 </body>
 </html>

@@ -261,3 +261,47 @@ a.scheda:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10,42
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .rivela { opacity: 1; transform: none; }
 }
+
+/* ---------- Chat con passaggio a WhatsApp ---------- */
+.chat-apri {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px 12px 14px; border: 0; border-radius: 999px;
+  background: #25d366; color: #fff; font: 600 .95rem/1 var(--corpo);
+  box-shadow: 0 8px 24px rgba(10, 42, 68, .28); cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.chat-apri:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(10, 42, 68, .34); }
+.chat-apri:focus-visible { outline: 3px solid var(--blu); outline-offset: 3px; }
+.chat-pannello {
+  position: fixed; right: 20px; bottom: 84px; z-index: 61;
+  width: min(380px, calc(100vw - 24px)); max-height: min(620px, calc(100vh - 120px));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border-radius: 16px; box-shadow: 0 24px 60px rgba(10, 42, 68, .35);
+}
+.chat-pannello[hidden] { display: none; }
+.chat-testa { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--notte); color: #fff; }
+.chat-testa img { width: 56px; height: auto; background: #fff; border-radius: 8px; padding: 4px; }
+.chat-testa div { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.chat-testa small { opacity: .75; font-size: .78rem; }
+.chat-chiudi { background: none; border: 0; color: #fff; font-size: 1.1rem; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+.chat-chiudi:hover, .chat-chiudi:focus-visible { background: rgba(255, 255, 255, .15); }
+.chat-messaggi { list-style: none; margin: 0; padding: 14px; overflow-y: auto; flex: 1; min-height: 120px; background: var(--sabbia); display: flex; flex-direction: column; gap: 8px; }
+.chat-bolla { max-width: 88%; padding: 9px 12px; border-radius: 14px; font-size: .9rem; line-height: 1.45; }
+.chat-bolla p { margin: 0; }
+.chat-bolla a { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--blu); }
+.chat-bolla.azienda { background: #fff; border-bottom-left-radius: 4px; align-self: flex-start; }
+.chat-bolla.utente { background: var(--blu); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+.chat-scelte { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid rgba(10, 42, 68, .08); }
+.chat-scelte button { border: 1px solid var(--blu); background: #fff; color: var(--blu); border-radius: 999px; padding: 7px 12px; font-size: .82rem; cursor: pointer; }
+.chat-scelte button:hover, .chat-scelte button:focus-visible { background: var(--blu); color: #fff; }
+.chat-whatsapp { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 14px; border-top: 1px solid rgba(10, 42, 68, .08); }
+.chat-whatsapp label { font-size: .78rem; opacity: .7; }
+.chat-whatsapp textarea { resize: none; border: 1px solid rgba(10, 42, 68, .2); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 16px; }
+.chat-whatsapp .pulsante { background: #25d366; border-color: #25d366; width: 100%; }
+.chat-nota { margin: 0; font-size: .8rem; background: #fff6d6; border-radius: 8px; padding: 8px 10px; }
+@media (max-width: 600px) {
+  .chat-apri span { display: none; }
+  .chat-apri { padding: 14px; right: 14px; bottom: 14px; }
+  .chat-pannello { right: 12px; bottom: 76px; }
+}
