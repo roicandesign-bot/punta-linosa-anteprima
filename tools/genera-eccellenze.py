@@ -147,7 +147,7 @@ def pagina(slug: str, f: dict) -> str:
         righe += [f'    <article class="prodotto" id="{slug}-{i}">',
                   f'      <div><h2>{E(nome)}</h2>' + (f'<p class="nota">{E(nota)}</p>' if nota else '') + '</div>',
                   '      <div class="galleria">']
-        righe += [f'        <figure><foto src="{s}" alt="{E(c, quote=True)}" sizes="(min-width: 900px) 220px, 50vw"><figcaption>{E(c)}</figcaption></figure>' for s, c in foto]
+        righe += [f'        <figure><foto src="{s}" decorativa sizes="(min-width: 900px) 220px, 50vw"><figcaption>{E(c)}</figcaption></figure>' for s, c in foto]
         righe += ['      </div>', '    </article>']
     righe += ['  </div>', '</section>',
               '<section class="sezione sabbia">', '  <div class="stretto rivela" style="text-align:center">',
@@ -170,7 +170,6 @@ def indice() -> str:
         '</section>',
         '<section class="sezione">',
         '  <div class="stretto rivela" style="text-align:center">',
-        '    <p class="occhiello">Colori della Sicilia, profumo del mare</p>',
         '    <h2>Pescato, lavorato, conservato</h2>',
         '    <p class="intro">Gamberi rossi, gamberi viola, scampi, mazzancolle, aragoste, pesce spada, tonno rosso: sono solo alcune delle eccellenze pescate dalle nostre navi.</p>',
         '  </div>',

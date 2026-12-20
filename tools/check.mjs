@@ -73,8 +73,17 @@ for (const p of PAGINE) {
   // Accessibilità di base
   for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
     const alt = /\salt="([^"]*)"/.exec(img)?.[1];
-    if (!alt || !alt.trim()) err(p, `immagine senza alt: ${img.slice(0, 80)}`);
+    const decorativa = /\srole="presentation"/.test(img) && alt === '';
+    if (!decorativa && (!alt || !alt.trim())) err(p, `immagine senza alt: ${img.slice(0, 80)}`);
   }
+  // Il lettore di schermo non deve dire due volte la stessa cosa (alt uguale alla didascalia)
+  for (const [, alt, cap] of html.matchAll(/<img\b[^>]*\salt="([^"]+)"[^>]*>\s*<figcaption>([^<]*)<\/figcaption>/g)) {
+    if (alt.trim() === cap.trim()) err(p, `alt uguale alla didascalia: ${alt}`);
+  }
+  // Il video di apertura parte dal codice (rispetta risparmio dati e meno movimento), non da solo
+  if (/<video\b[^>]*\sautoplay/.test(html)) err(p, 'video con autoplay: parte anche con risparmio dati');
+  // Icone disegnate, non caratteri di testo
+  if (/>\s*(▶|❚❚|✕)\s*</.test(html)) err(p, 'icona fatta con un carattere di testo');
   if (titolo && !/anteprima/i.test(titolo)) err(p, 'il <title> non dice che e\' un\'anteprima');
   // I moduli non devono mai inviare dati, nemmeno senza JavaScript
   for (const [form] of html.matchAll(/<form\b[\s\S]*?<\/form>/g)) {
@@ -108,6 +117,8 @@ if (fs.existsSync(cssDir)) {
   }
 }
 
+// Nota: su un sito di progetto GitHub Pages (utente.github.io/repo/) i motori ignorano questo file;
+// la vera protezione e' il meta noindex controllato su ogni pagina. robots.txt serve col dominio proprio.
 const robots = path.join(DOCS, 'robots.txt');
 if (!fs.existsSync(robots) || !/User-agent: \*\s+Disallow: \//.test(fs.readFileSync(robots, 'utf8'))) {
   err('robots.txt', 'deve bloccare tutto');

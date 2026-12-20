@@ -207,18 +207,74 @@ a.scheda:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10,42
 .citazione { font: 400 clamp(1.5rem, 3vw, 2.3rem)/1.35 var(--titoli); letter-spacing: .01em; color: var(--notte); max-width: 900px; margin: 0 auto; text-align: center; }
 .citazione::before { content: "“"; display: block; font-size: 4rem; line-height: .6; color: var(--blu); margin-bottom: 10px; }
 
-/* Piè di pagina */
-.piede { background: #071f33; color: #b9cad8; padding: 72px 0 28px; font-size: 15px; }
-.piede a { color: #e3ecf3; text-decoration: none; }
+/* Piè di pagina: il mare, poi il marchio che prende vita */
+.piede { position: relative; background: #071f33; color: #b9cad8; padding: 40px 0 28px; font-size: 15px; }
+.piede a { color: #e3ecf3; text-decoration: none; transition: color .25s; }
 .piede a:hover { color: #8cc6ff; }
-.piede h2 { font: 500 13px/1 var(--titoli); letter-spacing: .2em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
-.piede-griglia { width: min(100% - 2 * clamp(18px, 4vw, 48px), var(--larghezza)); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
-.piede-logo { width: 170px; filter: brightness(0) invert(1); margin-bottom: 14px; }
-.piede-legale { width: min(100% - 2 * clamp(18px, 4vw, 48px), var(--larghezza)); margin: 48px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12.5px; color: #8fa3b4; }
+.piede h2 { font: 500 13px/1 var(--titoli); letter-spacing: .2em; text-transform: uppercase; color: #8cc6ff; margin-bottom: 18px; }
+.piede ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.piede-onde { position: absolute; left: 0; bottom: 100%; width: 100%; height: 90px; overflow: hidden; }
+.onda { fill: #071f33; }
+.onda-dietro { fill: #0f3a5c; }
+.piede-alto { width: min(100% - 2 * clamp(18px, 4vw, 48px), var(--larghezza)); margin: 0 auto 64px; display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 7vw, 120px); align-items: center; }
+.piede-marchio { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 26px); }
+.marchio-pesce { position: relative; display: block; width: clamp(62px, 7vw, 92px); }
+.marchio-pesce img { width: 100%; height: auto; transform-origin: 50% 70%; }
+.marchio-testo { display: grid; gap: 14px; padding-bottom: 10px; }
+.marchio-scritta { width: clamp(200px, 26vw, 360px); height: auto; }
+.marchio-anno { width: clamp(52px, 5vw, 72px); height: auto; opacity: .8; }
+.piede-frase { font: 500 clamp(2rem, 4.2vw, 3.6rem)/1.05 var(--titoli); color: #fff; letter-spacing: .01em; text-wrap: balance; margin-bottom: 10px; }
+.piede-sotto { color: #b9cad8; font-size: 1.05rem; }
+.piede-azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.piede-griglia { width: min(100% - 2 * clamp(18px, 4vw, 48px), var(--larghezza)); margin: 0 auto; padding-top: 48px; border-top: 1px solid rgba(255,255,255,.1); display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
+.piede-social a { display: inline-flex; align-items: center; gap: 10px; }
+.piede-legale { width: min(100% - 2 * clamp(18px, 4vw, 48px), var(--larghezza)); margin: 48px auto 0; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12.5px; color: #8fa3b4; display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; }
 .piede-legale p { margin: 0 0 6px; }
+.torna-su { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font: 500 12.5px/1 var(--titoli); letter-spacing: .14em; text-transform: uppercase; }
+.torna-su:hover { border-color: #8cc6ff; }
+.bolle { position: absolute; left: 50%; top: 4%; width: 0; height: 0; }
+.bolle i { position: absolute; left: 0; top: 0; width: 7px; height: 7px; border: 1.5px solid rgba(255,255,255,.7); border-radius: 50%; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Le onde scorrono piano */
+  .onda { animation: marea 18s linear infinite; }
+  .onda-dietro { animation-duration: 26s; animation-direction: reverse; }
+  @keyframes marea { to { transform: translateX(-1440px); } }
+
+  /* Stato iniziale (solo con JavaScript): il marchio e' ancora "sott'acqua" */
+  .js .piede:not(.vivo) .marchio-pesce { opacity: 0; transform: translateY(46px) rotate(-8deg); -webkit-mask-image: linear-gradient(to top, #000 0, transparent 0); mask-image: linear-gradient(to top, #000 0, transparent 0); }
+  .js .piede:not(.vivo) .marchio-scritta { clip-path: inset(0 100% 0 0); filter: blur(6px); }
+  .js .piede:not(.vivo) .marchio-anno { opacity: 0; transform: translateY(10px); }
+
+  /* 1. il pesce emerge dal mare */
+  .piede.vivo .marchio-pesce { animation: emerge-pesce 1.6s var(--morbido) both; }
+  @keyframes emerge-pesce {
+    from { opacity: 0; transform: translateY(46px) rotate(-8deg); -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 2%); mask-image: linear-gradient(to top, #000 0%, transparent 2%); }
+    60% { opacity: 1; }
+    to { opacity: 1; transform: none; -webkit-mask-image: linear-gradient(to top, #000 98%, transparent 100%); mask-image: linear-gradient(to top, #000 98%, transparent 100%); }
+  }
+  /* 2. poi nuota piano, sul posto */
+  .piede.vivo .marchio-pesce img { animation: nuota 5.5s ease-in-out 1.6s infinite; }
+  @keyframes nuota { 0%, 100% { transform: rotate(-2.5deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(-4px); } }
+  /* 3. la scritta appare come una scia */
+  .piede.vivo .marchio-scritta { animation: scia 1.3s var(--morbido) .55s both; }
+  @keyframes scia { from { clip-path: inset(0 100% 0 0); filter: blur(6px); } to { clip-path: inset(0 0 0 0); filter: none; } }
+  .piede.vivo .marchio-anno { animation: compari-anno .9s var(--morbido) 1.2s both; }
+  @keyframes compari-anno { from { opacity: 0; transform: translateY(10px); } to { opacity: .8; transform: none; } }
+  /* 4. qualche bolla sale dalla testa */
+  .piede.vivo .bolle i { animation: bolla 4.2s ease-in 2s infinite; }
+  .piede.vivo .bolle i:nth-child(2) { left: 7px; width: 5px; height: 5px; animation-delay: 3.3s; }
+  .piede.vivo .bolle i:nth-child(3) { left: -6px; width: 4px; height: 4px; animation-delay: 4.6s; }
+  @keyframes bolla { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(6px, -70px); } }
+  /* Passandoci sopra, il pesce da' un guizzo */
+  .piede-marchio:hover .marchio-pesce img, .piede-marchio:focus-visible .marchio-pesce img { animation: guizzo .8s var(--morbido); }
+  @keyframes guizzo { 0% { transform: rotate(0); } 25% { transform: rotate(-9deg) translateY(-6px); } 55% { transform: rotate(6deg) translateY(-2px); } 100% { transform: rotate(0); } }
+  /* Fuori vista, tutto fermo */
+  .piede:not(.in-vista) .onda, .piede:not(.in-vista) .marchio-pesce img, .piede:not(.in-vista) .bolle i { animation-play-state: paused; }
+}
 
 /* Comparsa allo scorrimento */
-.js .rivela { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+.js .rivela { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--morbido), transform .8s var(--morbido); }
 .js .rivela.visto { opacity: 1; transform: none; }
 
 /* Telefono e tablet */
@@ -240,6 +296,7 @@ a.scheda:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10,42
   .numeri { grid-template-columns: repeat(2, 1fr); }
   .viaggio, .viaggio.quattro { grid-template-columns: repeat(2, 1fr); }
   .piede-griglia { grid-template-columns: 1fr 1fr; }
+  .piede-alto { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -254,7 +311,11 @@ a.scheda:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10,42
   .capitolo { min-height: 80svh; align-items: end; padding-bottom: 56px; }
   .capitolo::after, .capitolo.destra::after { background: linear-gradient(180deg, rgba(6,24,40,.1) 20%, rgba(6,24,40,.85) 75%); }
   .viaggio, .viaggio.quattro { grid-template-columns: 1fr; }
-  .piede-griglia { grid-template-columns: 1fr; }
+  .piede-griglia { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .piede-legale { flex-direction: column; align-items: flex-start; }
+  .piede-griglia > :first-child { grid-column: 1 / -1; }
+  .piede-alto { margin-bottom: 48px; }
+  .piede-marchio { justify-content: flex-start; }
   .anteprima { font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -306,3 +367,102 @@ a.scheda:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(10,42
   .chat-apri { padding: 14px; right: 14px; bottom: 14px; }
   .chat-pannello { right: 12px; bottom: 76px; }
 }
+
+/* ---------- Ritocchi 2026: stessa identità, finiture più moderne ---------- */
+:root { --raggio: 12px; --morbido: cubic-bezier(.16, 1, .3, 1); accent-color: var(--blu); }
+html { scrollbar-color: #9fb3c4 var(--sabbia); scroll-padding-top: calc(var(--anteprima) + var(--testata) + 16px); }
+[id] { scroll-margin-top: calc(var(--anteprima) + var(--testata) + 16px); }
+::selection { background: rgba(19, 128, 231, .2); color: var(--notte); }
+.notte ::selection, .capitolo ::selection, .apertura ::selection, .testa-pagina ::selection, .piede ::selection { background: rgba(140, 198, 255, .35); color: #fff; }
+input, textarea, select { caret-color: var(--blu); }
+a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+.numero strong { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Testata: vetro smerigliato quando scorre sopra le foto */
+.logo { flex-shrink: 0; }
+.testata.scorsa { background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-color: rgba(10, 42, 68, .08); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .testata.scorsa { background: rgba(255, 255, 255, .97); } }
+@media (min-width: 1081px) {
+  .menu > ul > li > a { position: relative; }
+  .menu > ul > li > a::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .45s var(--morbido); }
+  .menu > ul > li > a:hover::after, .menu > ul > li > a[aria-current="page"]::after { transform: scaleX(1); }
+  .menu .con-sotto > ul { border-radius: 14px; padding: 8px; border-color: rgba(10, 42, 68, .08); transition: opacity .25s var(--morbido), transform .35s var(--morbido), visibility .25s; }
+  .menu .con-sotto > ul a { border-radius: 8px; padding: 9px 14px; }
+}
+.menu .con-sotto.chiusa > ul { opacity: 0; visibility: hidden; transform: translateY(6px); }
+body.menu-aperto { overflow: hidden; }
+
+/* Pulsanti */
+.pulsante { transition: background-color .3s var(--morbido), color .3s var(--morbido), border-color .3s var(--morbido), transform .3s var(--morbido), box-shadow .3s var(--morbido); }
+.pulsante:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(10, 42, 68, .18); }
+.pulsante:active { transform: translateY(0); box-shadow: none; }
+
+/* Foto e schede: angoli più morbidi, profondità leggera */
+.affiancati figure img { border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(10, 42, 68, .35); }
+.scheda { border-radius: 16px; border-color: rgba(10, 42, 68, .07); transition: transform .5s var(--morbido), box-shadow .5s var(--morbido); }
+.scheda img { transition: filter .5s var(--morbido); }
+a.scheda:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(10, 42, 68, .3); }
+a.scheda:hover img { filter: saturate(1.12) brightness(1.04); }
+.galleria img { border-radius: 10px; }
+.incorpora { border-radius: 16px; }
+.indice-prodotti a { transition: border-color .25s, color .25s, background-color .25s; }
+.indice-prodotti a:hover { background: #eef5fd; }
+.modulo input, .modulo select, .modulo textarea { border-radius: 10px; transition: border-color .2s, box-shadow .2s; }
+.modulo input:focus, .modulo select:focus, .modulo textarea:focus { outline: none; border-color: var(--blu); box-shadow: 0 0 0 4px rgba(19, 128, 231, .15); }
+
+/* Pulsante pausa del video: icone disegnate */
+.pausa-video { display: grid; place-items: center; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .25s; }
+.pausa-video:hover { background: rgba(0, 0, 0, .45); }
+.pausa-video .icona-play, .pausa-video.ferma .icona-pausa { display: none; }
+.pausa-video.ferma .icona-play { display: block; }
+.chat-chiudi { display: grid; place-items: center; }
+
+/* Il momento d'apertura: il titolo emerge dal mare */
+@media (prefers-reduced-motion: no-preference) {
+  .apertura h1 { animation: emerge 1.3s var(--morbido) .15s both; }
+  .apertura h1 + p { animation: emerge 1.3s var(--morbido) .35s both; }
+  .apertura .azioni { animation: emerge 1.3s var(--morbido) .5s both; }
+  @keyframes emerge { from { opacity: 0; transform: translateY(28px); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+
+  /* Le foto dei capitoli "respirano" mentre si scorre (solo browser che lo supportano) */
+  @supports (animation-timeline: view()) {
+    .capitolo > img, .testa-pagina > img { animation: respiro linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes respiro { from { transform: scale(1.12) translateY(-2%); } to { transform: scale(1.02) translateY(2%); } }
+  }
+
+  /* Passaggio morbido tra una pagina e l'altra */
+  @view-transition { navigation: auto; }
+  .anteprima { view-transition-name: etichetta; }
+  .testata { view-transition-name: testata; }
+  ::view-transition-old(root) { animation: .25s ease both svanisci; }
+  ::view-transition-new(root) { animation: .45s var(--morbido) both compari; }
+  @keyframes svanisci { to { opacity: 0; } }
+  @keyframes compari { from { opacity: 0; transform: translateY(10px); } }
+}
+
+/* Contrasto leggibile (WCAG AA): il blu del logo resta per marchio e superfici grandi,
+   una sfumatura appena piu' profonda per testi piccoli e pulsanti */
+:root { --blu-pulsante: #0e6fce; --blu-testo: #0d6bc6; }
+.pulsante { background: var(--blu-pulsante); border-color: var(--blu-pulsante); }
+.pulsante.vuoto, .pulsante.chiaro { background: transparent; }
+.pulsante.chiaro { color: var(--blu-testo); border-color: var(--blu-pulsante); }
+.pulsante.chiaro:hover { background: var(--blu-pulsante); color: #fff; }
+.occhiello, .scheda .vai, .chat-bolla a, .chat-scelte button, .menu a[aria-current="page"], .indice-prodotti a:hover, a { color: var(--blu-testo); }
+.notte .occhiello, .capitolo .occhiello { color: #8cc6ff; }
+.chat-scelte button { border-color: var(--blu-pulsante); }
+.chat-scelte button:hover, .chat-scelte button:focus-visible, .chat-bolla.utente { background: var(--blu-pulsante); color: #fff; }
+.home .testata:not(.scorsa) .menu a[aria-current="page"] { color: #fff; }
+.chat-apri, .chat-whatsapp .pulsante { background: #0f7f43; border-color: #0f7f43; color: #fff; }
+.chat-apri:hover, .chat-whatsapp .pulsante:hover { background: #0b6a37; border-color: #0b6a37; }
+.piede a.pulsante, .piede a.pulsante:hover { color: #fff; }
+.piede a.pulsante.vuoto:hover { color: var(--notte); }
+.piede-legale { color: #a7bccd; }
+.sezione.notte a:not(.pulsante), .piede a:not(.pulsante) { color: #e3ecf3; }
+.sezione.notte a:not(.pulsante):hover, .piede a:not(.pulsante):hover { color: #8cc6ff; }
+.sezione.notte a:not(.pulsante) { color: #9fd0ff; }
+.apertura a:not(.pulsante), .capitolo a:not(.pulsante), .testa-pagina a { color: #fff; }
+a:hover { color: var(--blu-scuro); }
+.pulsante.chiaro:hover, .chat-scelte button:hover { background: var(--blu-pulsante); }
+.indice-prodotti a:hover { border-color: var(--blu-pulsante); color: var(--blu-scuro); }

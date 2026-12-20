@@ -3,6 +3,7 @@
 // Ogni pagina inizia con: <!-- {"title": "...", "description": "...", "menu": "Chi siamo"} -->
 // Scorciatoia per le foto (dimensioni lette da tools/media.json):
 //   <foto src="mission2" alt="..." class="..." sizes="100vw" eager>
+//   decorativa = alt vuoto: la didascalia accanto dice gia' cosa mostra la foto
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,14 +31,15 @@ export function foto(tag) {
   const src = attr(tag, 'src');
   if (!dimensioni.has(src)) throw new Error(`foto sconosciuta: ${src}`);
   const [w, h] = dimensioni.get(src);
-  const alt = attr(tag, 'alt') ?? '';
+  const decorativa = /\sdecorativa\b/.test(tag);
+  const alt = decorativa ? '' : attr(tag, 'alt') ?? '';
   const cls = attr(tag, 'class');
   const sizes = attr(tag, 'sizes') ?? '(min-width: 900px) 50vw, 100vw';
   const eager = /\seager\b/.test(tag);
   const larghe = [800, 1600].filter((x, i) => i === 0 || w > 800);
   const srcset = larghe.map((x) => `assets/img/${src}-${x}.webp ${Math.min(x, w)}w`).join(', ');
   const hh = Math.round((h * Math.min(800, w)) / w);
-  return `<img src="assets/img/${src}-800.webp" srcset="${srcset}" sizes="${sizes}" width="${Math.min(800, w)}" height="${hh}" alt="${alt}"${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  return `<img src="assets/img/${src}-800.webp" srcset="${srcset}" sizes="${sizes}" width="${Math.min(800, w)}" height="${hh}" alt="${alt}"${decorativa ? ' role="presentation"' : ''}${cls ? ` class="${cls}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 }
 
 function menuHtml(attiva) {
