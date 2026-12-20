@@ -49,7 +49,8 @@ PAGES = {
 }
 SKIP = re.compile(r"social/|button_|loader|favicon", re.I)
 MEDIA = re.compile(
-    r"""(?:src|data-src|data-lazyload|href|url\()\s*=?\s*['"]?([^'"()\s>]+\.(?:jpe?g|png|webp|gif|mp4))""",
+    r"""url\(\s*['"]([^'"()>]+\.(?:jpe?g|png|webp|gif))['"]"""  # sfondi, anche con spazi nel nome
+    r"""|(?:src|data-src|data-lazyload|href|url\()\s*=?\s*['"]?([^'"()\s>]+\.(?:jpe?g|png|webp|gif|mp4))""",
     re.I,
 )
 HEAD = re.compile(r"<h[1-4][^>]*>(.*?)</h[1-4]>", re.I | re.S)
@@ -88,7 +89,7 @@ def scarica() -> None:
         raw = get(SITE + rel).decode("latin-1")
         (ORIG / "pagine" / f"{slug}.html").write_text(raw, encoding="utf-8")
         for m in MEDIA.finditer(raw):
-            url = urllib.parse.urljoin(SITE + rel, m.group(1))
+            url = urllib.parse.urljoin(SITE + rel, m.group(1) or m.group(2))
             if not url.startswith(SITE) or SKIP.search(url):
                 continue
             path = urllib.parse.unquote(url[len(SITE):])
