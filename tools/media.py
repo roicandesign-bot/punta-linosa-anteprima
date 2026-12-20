@@ -129,7 +129,8 @@ def converti() -> None:
         n = nome(v["original"])
         if n not in fatti:
             with Image.open(src) as im:
-                im = ImageOps.exif_transpose(im).convert("RGB")
+                trasparente = im.mode in ("RGBA", "LA") or "transparency" in im.info
+                im = ImageOps.exif_transpose(im).convert("RGBA" if trasparente else "RGB")
                 fatti[n] = im.size
                 for w in WIDTHS:
                     r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
